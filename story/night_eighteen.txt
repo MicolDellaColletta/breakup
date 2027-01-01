@@ -16,7 +16,8 @@ paranoia: Rule seven.
 > Leave it off -> radio_off | break=radio
 
 === radio_on
-narration | sound=click: Him. Not a caller now. The host. "Good evening, friends. The Reverend's asked me to keep you company tonight. He's tired. We should let him rest."
+narration | sound=click: Him. Not a caller now. The host.
+daniel | on=radio: Kettle Lake. The Reverend will read you the notices, and then he'll sit down. He's tired. A man gets tired, carrying a town that won't carry itself.
 narration: Then the Reverend, for a minute only, reading the notices in a flat voice: the Advent candles; the nativity; the teeth for the vestry jar, by Christmas, every family.
 narration: Then him again, for an hour, reading. Not scripture. A list. Names, slowly, with a breath between each, like a man counting sheep. You don't know any of them. You listen to the whole list for one you'd know.
 paranoia: Thirty. Thirty-one. Stop counting. Stop counting them.
@@ -55,6 +56,9 @@ narration: Cold like a hand over your mouth. Up the road, at the Gleaner, two me
 === dresser
 narration | time=+5 | sound=drawer: The dresser.
 narration | if=has:notebook: The notebook, under the flannel. The pen.
+narration | if=has:money_order and has:money_order_wasilla and has:money_order_kettle: You lay the three money orders on the dresser, in order. Anchorage. Wasilla. Kettle Lake. Eleven twenty-seven, three times, in the same hand. Coming up the road.
+narration | if=has:money_order and has:money_order_wasilla and has:money_order_kettle: You turn the last one over. In pencil, very light: 31. 32. 33.
+narration | if=has:notebook and has:money_order and has:money_order_wasilla and has:money_order_kettle: You copy it into the notebook, in the first column. Anchorage. Wasilla. Kettle Lake. 31. 32. 33.
 > Write "Ezra." -> dresser_ezra | if=has:notebook | flag=notebook_ezra
 > Write "Whoever's paying the interest is in town." -> dresser_interest | if=has:notebook and has:money_order_kettle | flag=notebook_interest
 > Write nothing -> dresser_quiet | if=has:notebook

@@ -22,7 +22,7 @@ paranoia: Rule seven.
 
 === radio_on
 narration | sound=click: Not the Reverend. Him. At night. At the Reverend's microphone, in the Reverend's chair.
-narration: "Good evening, friends. The Reverend has gone to rest. I'll sit with you now. I'll sit with you every night, for as long as you need me."
+narration: "Good evening. The Reverend won't be at this microphone again. You'll have me instead, every night, till the ice goes out. And I'll know which houses on this road have their radios off."
 narration: Then a hymn, and no numbers after it. The first night in twenty-two years, Sam will tell you, without the numbers.
 narration | if=flag:reverend_in_back_room: And under the radio, through the floor, from behind the steel door, a man praying, very quietly. The same words, as the voice on the radio says them. A half-second behind.
 
@@ -33,13 +33,13 @@ narration | if=flag:reverend_in_back_room: In the silence, through the floor, fr
 === kitchen
 narration | time=+10: The bowl.
 paranoia: Rule five.
-> Fill it -> kitchen_fed | set=fed_dog | flag=fed_twenty
-> Take it down to the back door -> kitchen_door | if=has:note_bowl | set=fed_dog | flag=fed_twenty | flag=bowl_door
+> Fill it -> kitchen_fed | set=fed_dog | flag=fed_twentyone
+> Take it down to the back door -> kitchen_door | if=has:note_bowl | set=fed_dog | flag=fed_twentyone | flag=bowl_door
 > Leave it -> kitchen_unfed | break=dog
 
 === kitchen_door
 narration: Down to the back door with the bowl.
-narration | if=flag:reverend_in_back_room: Past the steel door. You don't stop. You don't knock. You set the bowl down and go back up, and behind the steel door the praying stops while you pass, and starts again.
+narration | if=flag:reverend_in_back_room: Through the steel door, past the bench. You don't look at him. You set the bowl inside the back door and go back up, and the praying stops while you pass, and starts again.
 
 === kitchen_fed
 narration: The kibble rattles. On the line.
@@ -63,6 +63,9 @@ narration: Cold. Up the hill, at the manse, a light goes on in an upstairs windo
 
 === back_door
 narration | time=+20 | sound=floorboards: Down the stairs, through the steel door. The back door.
+narration | if=held:cb_radio: Behind you, out in the dark shop, a hiss. The CB radio on its shelf, its little red light on. You never turned it on. Under the hiss, on 19, somebody counting. Slow. Thirty-one. Thirty-two.
+narration | if=held:cb_radio: Thirty-three. Then nothing. Just the hiss. Then the light goes out on its own.
+paranoia | if=held:cb_radio: Somebody up the valley, counting fence posts in a truck. The road's closing. People get bored.
 paranoia: Rule one. Leave the back door unlocked.
 > Leave it unlocked -> back_door_unlocked | lean=paranoia
 > Lock it with the key on the red tag -> back_door_locked | if=has:back_door_key | set=locked_back_door | break=back_door | lean=animal
@@ -81,7 +84,7 @@ narration | time=+20 | show=bedroom: You lie down. Eleven.
 
 === night_dog
 -> night_dog_door | if=flag:bowl_door
--> night_dog_fed | if=flag:fed_twenty
+-> night_dog_fed | if=flag:fed_twentyone
 -> night_dog_unfed
 
 === night_dog_fed

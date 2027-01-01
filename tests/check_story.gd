@@ -75,6 +75,36 @@ const STORY_SCENES: Dictionary = {
 	"res://story/night_twentynine.txt": "res://scenes/night.tscn",
 	"res://story/day_thirty.txt": "res://scenes/visit.tscn",
 	"res://story/night_thirty.txt": "res://scenes/night.tscn",
+	"res://story/day_thirtyone.txt": "res://scenes/counter.tscn",
+	"res://story/night_thirtyone.txt": "res://scenes/night.tscn",
+	"res://story/day_thirtytwo.txt": "res://scenes/counter.tscn",
+	"res://story/evening_thirtytwo.txt": "res://scenes/visit.tscn",
+	"res://story/night_thirtytwo.txt": "res://scenes/night.tscn",
+	"res://story/day_thirtythree.txt": "res://scenes/counter.tscn",
+	"res://story/night_thirtythree.txt": "res://scenes/night.tscn",
+	"res://story/day_thirtyfour.txt": "res://scenes/visit.tscn",
+	"res://story/night_thirtyfour.txt": "res://scenes/night.tscn",
+	"res://story/day_thirtyfive.txt": "res://scenes/counter.tscn",
+	"res://story/night_thirtyfive.txt": "res://scenes/night.tscn",
+	"res://story/day_thirtysix.txt": "res://scenes/visit.tscn",
+	"res://story/night_thirtysix.txt": "res://scenes/night.tscn",
+	"res://story/day_thirtyseven.txt": "res://scenes/counter.tscn",
+	"res://story/evening_thirtyseven.txt": "res://scenes/visit.tscn",
+	"res://story/night_thirtyseven.txt": "res://scenes/night.tscn",
+	"res://story/day_thirtyeight.txt": "res://scenes/counter.tscn",
+	"res://story/evening_thirtyeight.txt": "res://scenes/visit.tscn",
+	"res://story/night_thirtyeight.txt": "res://scenes/night.tscn",
+	"res://story/day_thirtynine.txt": "res://scenes/visit.tscn",
+	"res://story/night_thirtynine.txt": "res://scenes/night.tscn",
+	"res://story/day_forty.txt": "res://scenes/counter.tscn",
+	"res://story/night_forty.txt": "res://scenes/night.tscn",
+	"res://story/day_fortyone.txt": "res://scenes/visit.tscn",
+	"res://story/night_fortyone.txt": "res://scenes/night.tscn",
+	"res://story/day_fortytwo.txt": "res://scenes/counter.tscn",
+	"res://story/evening_fortytwo.txt": "res://scenes/visit.tscn",
+	"res://story/night_fortytwo.txt": "res://scenes/night.tscn",
+	"res://story/breakup.txt": "res://scenes/visit.tscn",
+	"res://story/night_walks.txt": "res://scenes/night.tscn",
 	"res://story/use.txt": "res://scenes/counter.tscn",
 	"res://story/examine.txt": "res://scenes/counter.tscn",
 }
@@ -85,8 +115,8 @@ const SPOT_STORIES: Dictionary = {
 	"shop_night": ["res://story/shop.txt"],
 	"apartment_first": ["res://story/apartment.txt"],
 	"shop": ["res://story/shop_looks.txt"],
-	"night": ["res://story/night_one.txt", "res://story/night_two.txt", "res://story/night_three.txt", "res://story/night_four.txt", "res://story/night_five.txt", "res://story/night_six.txt", "res://story/night_seven.txt", "res://story/night_eight.txt", "res://story/night_nine.txt", "res://story/night_ten.txt", "res://story/night_eleven.txt", "res://story/night_twelve.txt", "res://story/night_thirteen.txt", "res://story/night_fourteen.txt", "res://story/night_fifteen.txt", "res://story/night_sixteen.txt", "res://story/night_seventeen.txt", "res://story/night_eighteen.txt", "res://story/night_nineteen.txt", "res://story/night_twenty.txt", "res://story/night_twentyone.txt", "res://story/night_twentytwo.txt", "res://story/night_twentythree.txt", "res://story/night_twentyfour.txt", "res://story/night_twentyfive.txt", "res://story/night_twentysix.txt", "res://story/night_twentyseven.txt", "res://story/night_twentyeight.txt", "res://story/night_twentynine.txt", "res://story/night_thirty.txt"],
-	"visit": ["res://story/day_five.txt", "res://story/day_nine.txt", "res://story/evening_ten.txt", "res://story/day_twelve.txt", "res://story/day_fourteen.txt", "res://story/day_seventeen.txt", "res://story/evening_nineteen.txt", "res://story/day_twentyone.txt", "res://story/day_twentytwo.txt", "res://story/day_twentyfive.txt", "res://story/day_twentyseven.txt", "res://story/day_thirty.txt", "res://story/evening_twentynine.txt"],
+	"night": ["res://story/night_one.txt", "res://story/night_two.txt", "res://story/night_three.txt", "res://story/night_four.txt", "res://story/night_five.txt", "res://story/night_six.txt", "res://story/night_seven.txt", "res://story/night_eight.txt", "res://story/night_nine.txt", "res://story/night_ten.txt", "res://story/night_eleven.txt", "res://story/night_twelve.txt", "res://story/night_thirteen.txt", "res://story/night_fourteen.txt", "res://story/night_fifteen.txt", "res://story/night_sixteen.txt", "res://story/night_seventeen.txt", "res://story/night_eighteen.txt", "res://story/night_nineteen.txt", "res://story/night_twenty.txt", "res://story/night_twentyone.txt", "res://story/night_twentytwo.txt", "res://story/night_twentythree.txt", "res://story/night_twentyfour.txt", "res://story/night_twentyfive.txt", "res://story/night_twentysix.txt", "res://story/night_twentyseven.txt", "res://story/night_twentyeight.txt", "res://story/night_twentynine.txt", "res://story/night_thirty.txt", "res://story/night_thirtyone.txt", "res://story/night_thirtytwo.txt", "res://story/night_thirtythree.txt", "res://story/night_thirtyfour.txt", "res://story/night_thirtyfive.txt", "res://story/night_thirtysix.txt", "res://story/night_thirtyseven.txt", "res://story/night_thirtyeight.txt", "res://story/night_thirtynine.txt", "res://story/night_forty.txt", "res://story/night_fortyone.txt", "res://story/night_fortytwo.txt", "res://story/night_walks.txt"],
+	"visit": ["res://story/day_five.txt", "res://story/day_nine.txt", "res://story/evening_ten.txt", "res://story/day_twelve.txt", "res://story/day_fourteen.txt", "res://story/day_seventeen.txt", "res://story/evening_nineteen.txt", "res://story/day_twentyone.txt", "res://story/day_twentytwo.txt", "res://story/day_twentyfive.txt", "res://story/day_twentyseven.txt", "res://story/day_thirty.txt", "res://story/evening_twentynine.txt", "res://story/evening_thirtytwo.txt", "res://story/day_thirtyfour.txt", "res://story/day_thirtysix.txt", "res://story/evening_thirtyseven.txt", "res://story/evening_thirtyeight.txt", "res://story/day_thirtynine.txt", "res://story/day_fortyone.txt", "res://story/evening_fortytwo.txt", "res://story/breakup.txt"],
 	"examine": ["res://story/examine.txt"],
 }
 
@@ -124,7 +154,7 @@ func run() -> void:
 							problems.append("%s lets you look but has no '%s'  (section %s)" % [who, needed, name])
 			# The shop only hears about sales and pawns on lines, not choices.
 			for entry in part["choices"]:
-				for key in ["sold", "pawned", "redeemed", "misplace"]:
+				for key in ["sold", "pawned", "redeemed", "misplace", "unpacked"]:
 					if entry.has(key):
 						problems.append("%s= on a choice does nothing; put it on a line  (section %s)" % [key, name])
 		for problem in problems:
@@ -226,6 +256,12 @@ func _check_entry(entry: Dictionary, part: String, sounds: Dictionary, items: Co
 		var learned: PackedStringArray = entry["learn"].split("/")
 		if learned.size() != 2 or not stock.has_section_key(learned[0], "prop_" + learned[1]):
 			problems.append("learn: no property '%s' in stock.cfg (item/kind, prop_kind=)  %s" % [entry["learn"], where])
+	if entry.has("unpacked"):
+		for item_id in entry["unpacked"].split(","):
+			if not stock.has_section(item_id.strip_edges()):
+				problems.append("unpacked: no item '%s' in stock.cfg  %s" % [item_id, where])
+			elif not stock.get_value(item_id.strip_edges(), "arrives", false):
+				problems.append("unpacked: '%s' needs arrives=true in stock.cfg  %s" % [item_id, where])
 	if entry.has("pawned"):
 		if not stock.has_section(entry["pawned"]):
 			problems.append("pawned: no item '%s' in stock.cfg  %s" % [entry["pawned"], where])
@@ -238,6 +274,8 @@ func _check_entry(entry: Dictionary, part: String, sounds: Dictionary, items: Co
 			problems.append("%s: no one called '%s' (walt, hollis, ezra, ruth, sam, olstad)  %s" % [key, entry[key], where])
 	if entry.has("door") and not gs.ROMANCES.has(entry["door"]):
 		problems.append("door: no romance '%s' (ruth, sam, daniel)  %s" % [entry["door"], where])
+	if entry.has("red") and not entry["red"] in ["on", "alone", "phantom", "off"]:
+		problems.append("red '%s' should be on, alone, phantom or off  %s" % [entry["red"], where])
 	if entry.has("eye") and not entry["eye"].trim_prefix("+").is_valid_int():
 		problems.append("eye '%s' should look like +1 or -1  %s" % [entry["eye"], where])
 	if entry.has("set") and not (entry["set"] in gs and gs.get(entry["set"]) is bool):

@@ -7,7 +7,7 @@
 === arrival
 narration | sound=stairs: Up the stairs.
 narration | stop=stairs: The apartment. You stand in the doorway and listen for anyone else in it, the way you do now.
-narration: Your name, in his voice, in a room. You keep hearing it. It doesn't sound like yours.
+narration: Your name, in his mouth, with the sound gone out of it. You keep not hearing it. In the dark you know exactly what it would have sounded like.
 paranoia: The rules. You've kept them a hundred nights. Keep them.
 
 === radio
@@ -17,17 +17,17 @@ paranoia: Rule seven.
 > Leave it off -> radio_off | break=radio
 
 === radio_on
-narration | sound=click: Him. Not a hymn. Not a reading. A sermon, for an hour, at night, without notes, about waiting. "Waiting is a kind of work, friends. The hardest kind. The ice is doing it. We can do it too."
+narration | sound=click: Him. Not a hymn. Not a reading. A sermon, for an hour, without notes. Jeremiah. "The heart is deceitful above all things, and desperately wicked: who can know it? I can, friends. There's a man on the north road who counts his wife's pills at night, and hopes. He's listening. He knows who he is."
 narration: No numbers after it. There'll never be numbers after it again.
 
 === radio_off
-narration: You leave it off. Through the wall, his voice, an hour of it, the rise and fall of somebody explaining something kindly.
+narration: You leave it off. Through the wall, his voice, an hour of it, low, and then a shout that rattles the neighbor's radio on its shelf, and then low again.
 
 === kitchen
 narration | time=+10: The bowl.
 paranoia: Rule five.
-> Fill it -> kitchen_fed | set=fed_dog | flag=fed_twentyfour
-> Take it down to the back door -> kitchen_door | if=has:note_bowl | set=fed_dog | flag=fed_twentyfour | flag=bowl_door
+> Fill it -> kitchen_fed | set=fed_dog | flag=fed_twentyeight
+> Take it down to the back door -> kitchen_door | if=has:note_bowl | set=fed_dog | flag=fed_twentyeight | flag=bowl_door
 > Leave it -> kitchen_unfed | break=dog
 
 === kitchen_door
@@ -49,7 +49,7 @@ paranoia: Rule one.
 narration | sound=latch: Latched.
 
 === windows_open
-narration: Cold. Up the hill, the church, every window lit, on a Monday.
+narration: Cold. Up the hill, on the ruin, the scaffold hung with lanterns, every one lit, on a Monday.
 
 === back_door
 narration | time=+20 | sound=floorboards: Down the stairs, through the steel door. The back door.
@@ -70,7 +70,7 @@ narration | time=+20 | show=bedroom: You lie down. Eleven.
 
 === night_dog
 -> night_dog_door | if=flag:bowl_door
--> night_dog_fed | if=flag:fed_twentyfour
+-> night_dog_fed | if=flag:fed_twentyeight
 -> night_dog_unfed
 
 === night_dog_fed

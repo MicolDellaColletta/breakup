@@ -105,6 +105,9 @@ func _disappointment(flags: Array, coat: String, outcome: String) -> void:
 	else:
 		check(_log(column).contains("You kept the tooth."), "without the notebook: the tooth you didn't throw away")
 	check(_log(column).contains("Your name. Not John.") or _log(column).contains("Not John. Yours."), "he says your real name, once")
+	await pick(column, "Get out of my shop")
+	advance(column)
+	check(gs.flags.has("ordered_daniel_out") and _log(column).contains("I like hearing you try it on."), "you order him out; he likes hearing you try it on")
 	ring_bell()
 	check(column._section == "closing", "closing")
 
@@ -149,6 +152,11 @@ func _walt(flags: Array, cody_alive: bool) -> void:
 	await pick(column, "Give them back")
 	advance(column)
 	check(gs.sold.has("silver_dollars") and gs.faith_count("walt") >= 1, "the dollars go home: kept faith with Walt")
+	advance(column)
+	check(column._section == "teague_enters" and _log(column).contains("Keeps the dead from following you in."), "Teague, with a wolf's skull")
+	await pick(column, "Pay him")
+	advance(column)
+	check(gs.unshelved.has("wolf_skull"), "the skull, on the counter to put out")
 	advance(column)
 	if cody_alive:
 		check(column._section == "nephew_enters" and _log(column).contains("Like knuckles on a door."), "Cody: something knocked under the ice")
@@ -247,4 +255,4 @@ func _night_thirty() -> void:
 	_route(current_scene.get_node("%Narrator"))
 	check(current_scene.card_text() == "Tuesday. February.", "Ezra's hand, bandaged")
 	await wait(4.0)
-	check(current_scene.name == "Title", "the end of what's written")
+	check(current_scene.name == "Counter" and gs.day == 31, "then February, at the counter")

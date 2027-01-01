@@ -19,8 +19,8 @@ narration: On the curtain, his shadow. Thrown big by the lamp. He's standing at 
 narration: He stands back to look at it. He stays looking at it a long time.
 narration: Then the shadow turns its head, slowly, toward the window. Toward the road. Toward you.
 paranoia: He can't see you. The lamp's on his side. He can't see anything but his own wall.
-narration: On the shore path, coming toward you out of the dark, a man in a good coat, unhurried. He nods as he passes, and goes on toward the cabin.
-narration | end=night: You walk home. Behind you, the light goes out, and doesn't come back on.
+narration | red=on: On the shore path, coming toward you out of the dark, a man in a good coat. He nods as he passes, and looks at you a beat longer than a nod needs, and goes on toward the cabin.
+narration | end=night | red=off: You walk home. Behind you, the light goes out, and doesn't come back on.
 
 # --- With his doors: inside. ---
 
@@ -95,9 +95,12 @@ narration: Your line. Near the bottom, in his hand: October 5, 1999.
 narration | if=flag:sam_crossed: And then the name. Not "John". Crossed out, where you took his pencil in October and did it yourself. And above it, in his hand, small, careful, in capitals: your own. The first time you've seen it written since you came. It looks like somebody else's.
 narration | if=!flag:sam_crossed: And the name in quotes: "John". The quotes gone over twice. And the blank after it, waiting.
 narration: The blank's been gone over too. Not filled in. Just gone over, again and again, as if he'd sat here with the pen at it, deciding.
+narration | if=flag:door_sam_1: Above yours, the 1998 line. "Thomas." And after it, where the blank was, his hand. Two words.
+sam | if=flag:door_sam_1 | flag=knows_jonah: Jonah Marsh. From Seattle. You gave me yours, so you get his. Somebody should say it out loud once.
+paranoia | if=flag:door_sam_1: Somebody knew his name. It didn't help him.
 
 === cabin_eyes
-narration: Near the 1989 line, a Polaroid with the face cut out. Under it, in his hand, a list: tall, fair, a scar on the left hand. Brown eyes.
+narration: Near the bottom line, a snapshot with the face cut out. Under it, in his hand, a list: tall, fair, a scar on the left hand. Brown eyes.
 narration | if=flag:seen_human_eyes: The jar in the back room. Glass eyes for the animals, and two that aren't glass. Brown.
 narration | if=flag:seen_human_eyes: You don't tell him. You look at "brown eyes" until he asks what you're looking at.
 narration | if=!flag:seen_human_eyes: Brown eyes, underlined. And a question mark: where?
@@ -106,5 +109,5 @@ sam: Everything else of his left with him. Car, clothes, the shirt off his back.
 === cabin_leave
 narration: At the door he stops you with a hand on your arm. The first time he's touched you.
 sam: Walk on the road. Not the shore. Not tonight.
-narration: Halfway home, on the road, a man coming the other way, unhurried, his hands in the pockets of a good coat. He nods to you as you pass, and turns off down the shore path, toward the cabin.
-narration | end=night: You walk home on the road. Behind you, through the curtain, the lamp, and his shadow at the wall again, already, one arm up.
+narration | red=on: Halfway home, on the road, a man coming the other way, his hands in the pockets of a good coat. He nods to you as you pass, smiling at something, and turns off down the shore path, toward the cabin.
+narration | end=night | red=off: You walk home on the road. Behind you, through the curtain, the lamp, and his shadow at the wall again, already, one arm up.

@@ -82,7 +82,7 @@ func _wednesday_olstad() -> void:
 	check(gs.flags.has("place_duck_call") and gs.sold.has("duck_call") and _log(column).contains("He'll hear that."), "the duck call: \"He'll hear that.\"")
 	await _next(column)
 	check(column._section == "daniel_asks" and _log(column).contains("the way you'd look at a word you'd taught someone"), "the man in the good coat says nothing of yesterday")
-	check(_log(column).contains("Whatever Mr. Lund buys on Thursdays."), "he asks for Ezra's Thursday box")
+	check(_log(column).contains("whatever Mr. Lund buys on Thursdays."), "he asks for Ezra's Thursday box")
 	await pick(column, "Sell him the box")
 	advance(column)
 	check(gs.flags.has("sold_ezra_shells") and gs.sold.has("shells"), "you sell him the shells")
@@ -113,7 +113,7 @@ func _wednesday_sam() -> void:
 	check(gs.flags.has("kept_ezra_shells") and not gs.sold.has("shells") and _log(column).contains("Everything here is someone's."), "\"That's spoken for.\" \"Everything here is someone's.\"")
 	advance(column)
 	await process_frame
-	check(column._section == "sam_enters" and gs.flags.has("sam_pie_note") and _log(column).contains("Don't eat the pie."), "you told Sam: a note under the door, \"Don't eat the pie.\"")
+	check(column._section == "note_enters" and gs.flags.has("sam_pie_note") and _log(column).contains("Don't eat the pie."), "you told Sam: a note under the door, \"Don't eat the pie.\"")
 
 func _wednesday_june() -> void:
 	section("Key day 16: the jacket, and June's program")
@@ -225,7 +225,7 @@ func _thanksgiving() -> void:
 	check(_log(column).contains("The boy is at the edge of the stage, bowing."), "the lights come up; the boy is bowing")
 	check(gs.flags.has("pageant_done"), "the pageant's done")
 	check(visit.current_room() == "hall", "back in the hall for the Thursday watch (in %s)" % visit.current_room())
-	check(_log(column).contains("Isn't that a mercy. To have someone who carries it for you."), "his voice on the radio on the pie table: Leviticus 16")
+	check(_log(column).contains("You need someone to carry it for you. And you have one."), "his voice on the radio on the pie table: Leviticus 16, and the goat")
 	visit.click("hall_vestry")
 	_route(column)
 	await wait(0.2)

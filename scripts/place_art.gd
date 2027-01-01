@@ -55,6 +55,14 @@ func _draw() -> void:
 		"church_fire": _draw_church_fire()
 		"vestry_door": _draw_vestry_door()
 		"ruins": _draw_ruins()
+		"daniel_room": _draw_daniel_room()
+		"lake_1988": _draw_lake_1988()
+		"ice_tripod": _draw_ice_tripod()
+		"hall_cellar": _draw_hall_cellar()
+		"town_line": _draw_town_line()
+		"highway": _draw_highway()
+		"shore_breakup": _draw_shore_breakup()
+		"tent": _draw_tent()
 
 func _draw_church() -> void:
 	# White walls, tall plain windows on both sides, pews running to the altar.
@@ -326,3 +334,136 @@ func _draw_ruins() -> void:
 		var y: float = 0.68 + fmod(k * 0.061, 0.26)
 		_rect(x, y, 0.006, 0.02, Color(0.95, 0.9, 0.8))
 		draw_circle(_p(x + 0.003, y - 0.006), size.y * 0.006, Color(1.0, 0.75, 0.3))
+
+func _draw_daniel_room() -> void:
+	# His room above the Gleaner: a bed made tight, a washstand with a row of
+	# notebooks, a chair at the window, and through the window, the shop.
+	draw_rect(Rect2(Vector2.ZERO, size), Color(0.42, 0.38, 0.33))
+	_poly([Vector2(0, 0.7), Vector2(1, 0.7), Vector2(1, 1), Vector2(0, 1)], FLOOR)
+	# The window, and the shop's neon across the road in it.
+	_rect(0.56, 0.12, 0.3, 0.36, Color(0.16, 0.2, 0.3))
+	_rect(0.64, 0.3, 0.14, 0.12, Color(0.3, 0.26, 0.22))
+	_rect(0.67, 0.27, 0.08, 0.02, Color(0.95, 0.35, 0.3))
+	_rect(0.7, 0.12, 0.006, 0.36, WOOD_DARK)
+	# The chair facing it.
+	_rect(0.64, 0.56, 0.12, 0.04, WOOD_DARK)
+	_rect(0.64, 0.44, 0.02, 0.24, WOOD_DARK)
+	# The bed, tight.
+	_rect(0.04, 0.56, 0.36, 0.14, Color(0.82, 0.8, 0.76))
+	_rect(0.04, 0.52, 0.06, 0.18, WOOD_DARK)
+	# The washstand, the row of notebooks, the cigar box on the sill.
+	_rect(0.42, 0.5, 0.1, 0.2, WOOD)
+	for k in 6:
+		_rect(0.425 + k * 0.014, 0.44, 0.011, 0.06, Color(0.75, 0.7, 0.55))
+	_rect(0.6, 0.47, 0.06, 0.02, Color(0.55, 0.35, 0.2))
+
+func _draw_lake_1988() -> void:
+	# The only warm picture in the game: summer, 1988. A blue lake, green all
+	# round, a white tent on the shore with its sides rolled up, a man waist
+	# deep in the water with his hands on someone's shoulders.
+	draw_rect(Rect2(Vector2.ZERO, size), Color(0.62, 0.82, 0.95))
+	_poly([Vector2(0, 0.42), Vector2(0.3, 0.36), Vector2(0.6, 0.4), Vector2(1, 0.34), Vector2(1, 0.5), Vector2(0, 0.5)], Color(0.3, 0.55, 0.28))
+	_rect(0, 0.5, 1, 0.26, Color(0.25, 0.5, 0.75))
+	_poly([Vector2(0, 0.76), Vector2(1, 0.72), Vector2(1, 1), Vector2(0, 1)], Color(0.86, 0.78, 0.55))
+	# The tent.
+	_poly([Vector2(0.06, 0.7), Vector2(0.2, 0.56), Vector2(0.34, 0.7)], Color(0.97, 0.96, 0.92))
+	for k in 5:
+		_rect(0.08 + k * 0.05, 0.78, 0.03, 0.03, Color(0.6, 0.45, 0.3))
+	# The man in the water, white shirtsleeves; the head going under.
+	_rect(0.6, 0.56, 0.04, 0.08, Color(0.98, 0.98, 0.95))
+	draw_circle(_p(0.62, 0.54), size.y * 0.02, Color(0.9, 0.72, 0.58))
+	draw_circle(_p(0.67, 0.63), size.y * 0.014, Color(0.55, 0.4, 0.25))
+	# The sun.
+	draw_circle(_p(0.86, 0.12), size.y * 0.06, Color(1.0, 0.92, 0.6))
+
+func _draw_ice_tripod() -> void:
+	# The lake at night in spring: soft grey ice, water on it, Sam's clock on
+	# its tripod far out, a lamp beside it.
+	draw_rect(Rect2(Vector2.ZERO, size), Color(0.06, 0.07, 0.1))
+	_poly([Vector2(0, 0.5), Vector2(1, 0.48), Vector2(1, 1), Vector2(0, 1)], Color(0.42, 0.45, 0.5))
+	for k in 6:
+		_rect(0.1 + k * 0.14, 0.62 + fmod(k * 0.07, 0.2), 0.08, 0.015, Color(0.3, 0.34, 0.4))
+	# The tripod and the clock.
+	draw_line(_p(0.5, 0.36), _p(0.44, 0.56), Color(0.2, 0.18, 0.16), 2.0)
+	draw_line(_p(0.5, 0.36), _p(0.56, 0.56), Color(0.2, 0.18, 0.16), 2.0)
+	draw_line(_p(0.5, 0.36), _p(0.5, 0.57), Color(0.2, 0.18, 0.16), 2.0)
+	draw_circle(_p(0.5, 0.34), size.y * 0.03, Color(0.85, 0.82, 0.7))
+	# The lamp.
+	draw_circle(_p(0.58, 0.54), size.y * 0.016, Color(1.0, 0.8, 0.4))
+
+func _draw_hall_cellar() -> void:
+	# Behind the hall's stage: bare boards, a hatch with a padlock, a tin plate
+	# with a crust on it, and warm light through the gap at the hatch's edge.
+	draw_rect(Rect2(Vector2.ZERO, size), Color(0.14, 0.11, 0.09))
+	_poly([Vector2(0, 0.5), Vector2(1, 0.5), Vector2(1, 1), Vector2(0, 1)], WOOD_DARK)
+	for k in 8:
+		draw_line(_p(0, 0.5 + k * 0.065), _p(1, 0.5 + k * 0.065), Color(0.1, 0.07, 0.05), 1.0)
+	_rect(0.38, 0.66, 0.24, 0.16, WOOD)
+	_rect(0.38, 0.82, 0.24, 0.006, Color(1.0, 0.75, 0.35))
+	_rect(0.48, 0.72, 0.04, 0.04, Color(0.5, 0.5, 0.52))
+	draw_circle(_p(0.72, 0.8), size.y * 0.03, Color(0.6, 0.6, 0.62))
+
+func _draw_town_line() -> void:
+	# The town line in April: the road between rotten snowbanks, the sign from
+	# behind, and a cruiser parked square across the road.
+	draw_rect(Rect2(Vector2.ZERO, size), Color(0.7, 0.76, 0.82))
+	_poly([Vector2(0, 0.5), Vector2(1, 0.48), Vector2(1, 1), Vector2(0, 1)], Color(0.62, 0.62, 0.6))
+	_poly([Vector2(0.36, 1), Vector2(0.47, 0.5), Vector2(0.53, 0.5), Vector2(0.64, 1)], Color(0.35, 0.34, 0.33))
+	for k in 7:
+		_rect(0.05 + k * 0.13, 0.38 - fmod(k * 0.05, 0.1), 0.03, 0.14, Color(0.12, 0.2, 0.14))
+	# The sign, from behind.
+	_rect(0.7, 0.42, 0.14, 0.07, Color(0.55, 0.5, 0.45))
+	_rect(0.765, 0.49, 0.01, 0.1, WOOD_DARK)
+	# The cruiser, across the road.
+	_rect(0.4, 0.62, 0.22, 0.08, Color(0.9, 0.9, 0.88))
+	_rect(0.45, 0.58, 0.12, 0.05, Color(0.3, 0.36, 0.42))
+	_rect(0.49, 0.565, 0.04, 0.015, Color(0.8, 0.2, 0.2))
+
+func _draw_highway() -> void:
+	# The highway south at dawn, from the driver's seat: the road running to a
+	# point, spruce either side, the sky going pale, the wipers parked.
+	draw_rect(Rect2(Vector2.ZERO, size), Color(0.86, 0.78, 0.7))
+	_rect(0, 0, 1, 0.3, Color(0.6, 0.68, 0.8))
+	_poly([Vector2(0, 0.55), Vector2(1, 0.55), Vector2(1, 1), Vector2(0, 1)], Color(0.3, 0.38, 0.3))
+	_poly([Vector2(0.2, 1), Vector2(0.49, 0.55), Vector2(0.51, 0.55), Vector2(0.8, 1)], Color(0.32, 0.32, 0.33))
+	for k in 5:
+		_rect(0.495, 0.6 + k * 0.08, 0.01, 0.04, Color(0.9, 0.85, 0.5))
+	for k in 8:
+		_poly([Vector2(0.02 + k * 0.05, 0.56), Vector2(0.045 + k * 0.05, 0.3 + fmod(k * 0.07, 0.12)), Vector2(0.07 + k * 0.05, 0.56)], Color(0.12, 0.2, 0.14))
+		_poly([Vector2(0.58 + k * 0.05, 0.56), Vector2(0.605 + k * 0.05, 0.32 + fmod(k * 0.05, 0.1)), Vector2(0.63 + k * 0.05, 0.56)], Color(0.12, 0.2, 0.14))
+	# The dashboard and the wipers.
+	_rect(0, 0.88, 1, 0.12, Color(0.12, 0.11, 0.1))
+	draw_line(_p(0.18, 0.87), _p(0.46, 0.84), Color(0.08, 0.08, 0.08), 3.0)
+	draw_line(_p(0.54, 0.87), _p(0.82, 0.84), Color(0.08, 0.08, 0.08), 3.0)
+
+func _draw_shore_breakup() -> void:
+	# The shore at breakup: grey ice breaking into plates, black water between,
+	# a line of candles along the shore, the clock on its tripod far out.
+	draw_rect(Rect2(Vector2.ZERO, size), Color(0.74, 0.78, 0.82))
+	_rect(0, 0.4, 1, 0.38, Color(0.2, 0.24, 0.28))
+	for k in 9:
+		var x: float = 0.04 + k * 0.11
+		_poly([Vector2(x, 0.46 + fmod(k * 0.03, 0.06)), Vector2(x + 0.08, 0.44), Vector2(x + 0.09, 0.56 + fmod(k * 0.05, 0.1)), Vector2(x + 0.01, 0.6)], Color(0.58, 0.6, 0.62))
+	_poly([Vector2(0, 0.78), Vector2(1, 0.76), Vector2(1, 1), Vector2(0, 1)], Color(0.45, 0.42, 0.38))
+	# The clock, far out.
+	draw_line(_p(0.7, 0.36), _p(0.68, 0.44), Color(0.15, 0.13, 0.12), 1.5)
+	draw_line(_p(0.7, 0.36), _p(0.72, 0.44), Color(0.15, 0.13, 0.12), 1.5)
+	draw_circle(_p(0.7, 0.35), size.y * 0.012, Color(0.85, 0.82, 0.7))
+	# The candles along the shore.
+	for k in 18:
+		draw_circle(_p(0.04 + k * 0.053, 0.8), size.y * 0.007, Color(1.0, 0.82, 0.45))
+
+func _draw_tent() -> void:
+	# June, Montana: a white tent on a riverbank, sides rolled up, folding
+	# chairs in rows, a figure at the door with a stack of hymnals.
+	draw_rect(Rect2(Vector2.ZERO, size), Color(0.7, 0.84, 0.94))
+	_poly([Vector2(0, 0.6), Vector2(1, 0.56), Vector2(1, 1), Vector2(0, 1)], Color(0.45, 0.62, 0.32))
+	_rect(0, 0.62, 1, 0.05, Color(0.35, 0.55, 0.72))
+	_poly([Vector2(0.2, 0.7), Vector2(0.5, 0.38), Vector2(0.8, 0.7)], Color(0.97, 0.96, 0.92))
+	for row in 3:
+		for col in 6:
+			_rect(0.3 + col * 0.07, 0.72 + row * 0.05, 0.04, 0.02, Color(0.55, 0.42, 0.3))
+	_rect(0.82, 0.62, 0.03, 0.1, Color(0.2, 0.2, 0.22))
+	draw_circle(_p(0.835, 0.6), size.y * 0.016, Color(0.9, 0.75, 0.62))
+	_rect(0.86, 0.66, 0.025, 0.03, Color(0.15, 0.1, 0.35))
+

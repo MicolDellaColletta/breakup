@@ -31,7 +31,7 @@ narration: You push the first one up. It snaps back down. You try another. It ho
 
 === radio_fuse_upstairs
 narration | sound=click: It holds. Up the stairs, the lamp's on, and the radio, mid-word, as if it had been talking all along.
-narration: Him. "...and the light shineth in darkness. And the darkness comprehended it not." A pause. "Some of you are sitting in the dark tonight. I can hear it. Sit with me."
+narration: Him. "...and the light shineth in darkness. And the darkness comprehended it not." A pause. Then, so loud the speaker rattles: "Some of you are sitting in the dark tonight, glad nobody can see your faces. I know your faces. I've had since October to learn them. I know thy works, saith the Lord, and so do I."
 narration: Outside, the road dark. The shop sign dark. Below, the freezer silent.
 
 === radio_fuse_sign
@@ -45,14 +45,27 @@ narration: You stand in the dark with your hand on the fuse box, and listen to i
 narration: No radio. No sign. The road outside black.
 
 === radio_dark
+-> radio_dark_lantern | if=held:lantern
+-> radio_dark_none
+
+=== radio_dark_lantern
+narration | flag=lit_lantern: Abraham's lantern. Down the stairs by feel, to the shelf where you put it out, and the matches from the drawer.
+narration: The mantles catch with a soft thump. White light, and a hiss, and the smell of the white gas somebody filled it with and never lit.
+narration: You sit with it on the table upstairs. Fifteen hours. The cold comes in through the walls, but it doesn't come near the light.
+narration: Below you, the freezer, silent. Thawing.
+paranoia: Somebody filled it for a night like this. Somebody knew there'd be one.
+
+=== radio_dark_none
+narration | if=sold:lantern: Abraham's lantern would be on the shelf downstairs. You sold it. Somewhere up the road, somebody's sitting in its light.
 narration: You sit in the dark. Fifteen hours of it. The cold starts coming in through the walls at once, the way water comes into a boat.
 narration: Below you, the freezer, silent. Thawing.
 
 === kitchen
-narration | time=+10: The bowl. In the dark, by feel.
+narration | time=+10 | if=!flag:power_upstairs and !flag:lit_lantern: The bowl. In the dark, by feel.
+narration | time=+10 | if=flag:power_upstairs or flag:lit_lantern: The bowl.
 paranoia: Rule five.
-> Fill it -> kitchen_fed | set=fed_dog | flag=fed_twentyone
-> Take it down to the back door -> kitchen_door | if=has:note_bowl | set=fed_dog | flag=fed_twentyone | flag=bowl_door
+> Fill it -> kitchen_fed | set=fed_dog | flag=fed_twentyfour
+> Take it down to the back door -> kitchen_door | if=has:note_bowl | set=fed_dog | flag=fed_twentyfour | flag=bowl_door
 > Leave it -> kitchen_unfed | break=dog
 
 === kitchen_door
@@ -65,7 +78,8 @@ narration: The kibble rattles. On the line, you think. You can't see the line.
 narration: You roll the sack shut.
 
 === windows
-narration | time=+10: The front windows. You check them by feel.
+narration | time=+10 | if=!flag:power_upstairs and !flag:lit_lantern: The front windows. You check them by feel.
+narration | time=+10 | if=flag:power_upstairs or flag:lit_lantern: The front windows.
 narration | if=flag:frozen_taped: The taped one. Your fingers find the tape, stiff as bark.
 paranoia: Rule one.
 > Check the latches -> windows_closed
@@ -95,7 +109,7 @@ narration | time=+20 | show=bedroom: You lie down in the dark, in your coat. Ele
 
 === night_dog
 -> night_dog_door | if=flag:bowl_door
--> night_dog_fed | if=flag:fed_twentyone
+-> night_dog_fed | if=flag:fed_twentyfour
 -> night_dog_unfed
 
 === night_dog_fed
@@ -118,3 +132,4 @@ narration | time=07:30: Wednesday. The power comes back at six, all at once, eve
 narration | if=flag:power_sign: At the Gleaner, they're saying the Keeper kept his light on, the longest night. Mrs. Hollis says it twice.
 narration | if=!flag:power_freezer: Under the freezer, on the back-room floor, a little water. Not much. You mop it up with a towel before anybody sees.
 narration | if=flag:power_freezer: The freezer hummed all night. You lay awake listening to it, like a man listening to someone else breathe.
+narration | if=!flag:power_freezer: The freezer's hum, back. On the steel, the frost has a line of melt across it at waist height, frozen again. A tide mark.

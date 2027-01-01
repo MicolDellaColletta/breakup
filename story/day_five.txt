@@ -44,9 +44,11 @@ paranoia: Sit. Look at the cross. Don't turn around.
 
 === church_board
 narration: By the door, the corkboard. The prayer list in a dozen hands. At the bottom, in block capitals: OUR KEEPER.
-narration: Next to it, pinned with care, a Polaroid. You, on the stool at the Gleaner, the first night. The face you were making.
+narration | if=flag:gleaner_photo: Next to it, pinned with care, a Polaroid. You, on the stool at the Gleaner. The face you were making.
+narration | if=!flag:gleaner_photo: Next to it, pinned with care, a Polaroid. You, behind the counter, not looking up. Taken through the window.
 narration: Somebody has written under it, in pencil: JOHN. 1999.
-paranoia: Ruth's camera. Ruth's wall. And now the church's.
+paranoia | if=flag:gleaner_photo: Ruth's camera. Ruth's wall. And now the church's.
+paranoia | if=!flag:gleaner_photo: Somebody stood at your window with a camera. You never saw the flash.
 
 === church_people
 narration: You turn, just once. Every face is turned toward you, pleasantly, the way you'd look at a bride.
@@ -115,7 +117,7 @@ narration: One of the women writes something in the book anyway. A guess. You wa
 
 === vestry_frame
 narration: The doorframe. The white paint covered in pencil lines, one above another, the way a family marks a child growing.
-narration: Beside each line, a name, and a year. "Thomas" 1998. "Paul" 1997. "Annie" 1996. Ten of them, eleven, going back past where the paint was touched up.
+narration: Beside each line, a name, and a year. "Thomas" 1998. "Annie" 1997. "Paul" 1996. "Dale" 1995. "Luis" 1994. Ten of them, eleven, going back past where the paint was touched up.
 narration: The other woman takes your shoulders, kindly, and turns you, and stands you with your back to the frame. A pencil, flat on the top of your head. A scratch.
 narration | flag=measured: When you step away, there's a new line, a little higher than Thomas's. JOHN. 1999.
 paranoia: A height. They want your height. What do you need a height for.

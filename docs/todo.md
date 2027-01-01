@@ -3,7 +3,138 @@
 The running list of what's next, in order. The shop redesign has its own
 step-by-step list (`shop.md`, "To do"); this is everything around it.
 
-## Next session
+## Pick up here (Oct 15, night)
+
+**Saturday (Oct 17):** review two is done and fixed (`review_two.md`, branch
+`review-two`; all tests and all 8 routes pass). Next: the narration pass below.
+
+**Next:** roll the narration pass (`narration.md`) across days 2–42, the
+bridges and the endings, in the style of the sample you approved (the
+prologue, day one and night one; the comparison is in the "Breakup Narration
+Sample" artifact). Four writers by month, then one read-through. Budget across
+the season: about 25 each of "as if" / "the way you'd", about 15 slips,
+frayed lines, and rare retractions. Then the full suite and the routes.
+
+**Fixed after review two:** staying out late no longer pushes the calendar on a
+day (`GameState.set_clock`); Dr. Brekke has a placeholder picture; on day 9,
+the shop's three Sunday spots that led nowhere are gone.
+
+## Earlier (Oct 14, evening)
+
+**The season is written end to end** (prologue to breakup and May), and
+every ending can be reached by playing (`routes.md`).
+
+**Branches to merge, in order:**
+1. `night-walks`
+2. `february`
+3. `full-review`
+4. `red-light`
+5. `canon-fixes`
+6. `daniel-rewrite`
+7. `march`
+8. `april`
+9. `endings`
+10. `routes`
+11. `placeholders`
+12. `todo-fixes`
+13. `loose-ends`
+14. `narration`
+15. `review-two`
+
+**Your notes from playing (Oct 14).** More to come once you finish the
+playthrough. Done on branch `todo-fixes` unless it says otherwise.
+- [x] **Some dates were still wrong.** Fixed:
+      - the March card lands on Wed Mar 1;
+      - Holy Week's Monday is "Five days";
+      - Mrs. Hollis on Dec 21: "One more, and then it's Christmas";
+      - 156 days overdue;
+      - "Sixty days" on Nov 1;
+      - the mid-November cards have weekdays, so the clock moves (Wed 10, Mon 15,
+        Sat 20);
+      - the equinox is on Monday;
+      - daylight: "six hours and a quarter" on Jan 14, "sunset near eight" on
+        Mar 30, "light at half past six" on Apr 3;
+      - night 38's morning no longer repeats the April 1 card.
+      The town's candles follow its own custom (the fourth on Christmas Eve,
+      the fifth at New Year), so they stay as they are. Tell me any other dates
+      you saw.
+- [x] **The night sink is in the back room, where you can see it.** On night
+      three (the frozen pipes), the way down is through the steel door. The
+      old sink is drawn by the furnace, between the bench and the back door,
+      with a shaving mirror wired to the pipe and turned to the wall. You drink
+      there, then go back to the counter and the window. On the night walks
+      (night 7 and from night 11) it's a spot of its own.
+- [x] **Sam's batteries are in the crates in the back room** (day four). With
+      them, under straw, are things Abraham never put out: a Coleman lantern, a
+      CB radio, a thermos and a leg-hold trap. They come out onto the counter
+      ("New stock on the counter. Put it out on the shelves.") and you shelve
+      them by hand. The ledger writes them in. New story effect:
+      `unpacked=item,item` (`arrives=true` items).
+- [x] **Not enough objects:** 13 more, each with a place (`loose_ends.md`,
+      part 4), so there are 44, arriving month by month. Previously: four from the crates
+      (above). The right wall and the left wall's bottom row
+      still need filling, and the shelves should change by month. More ideas: a
+      chainsaw, a fishing reel, binoculars, a Polaroid camera, a VHS player, a
+      guitar with five strings, a box of cassettes, a wolf pelt, a .410 shotgun
+      (back shelf), a wedding band (back shelf). Your call on which, and when
+      they arrive.
+- [ ] **The counter view still needs fixing.** Done in part (branch
+      `placeholders`): the street in the window by the hour and the season,
+      price tags, things on the walls, a mug and a pen cup. New stock now waits
+      along the back of the counter. Still to do: what else you meant (tell
+      me).
+
+**To make it playable by someone else** (checked Oct 14; nothing in the story
+soft-locks):
+- [x] **Export presets** (`export_presets.cfg`) for Windows, macOS and Linux.
+      The story `.txt`/`.cfg` files are in the non-resource filter, and
+      tests, tools and docs are left out. A Linux pack export was checked: the
+      story is in it, the tests aren't, and it starts. To build: install the
+      4.7.2 export templates (Editor > Manage Export Templates), then Project >
+      Export. Builds go in `build/` (ignored by git).
+- [ ] **Sound is off** (`settings.gd:21` `SOUND_ON = false`; the volume slider
+      is hidden at `menu.gd:28`). There are 24 effects and no music. Your call:
+      which effects are timed right enough to switch on.
+- [x] **A Menu button on screen,** next to Pockets (the same as Esc).
+- [x] **The hidden keys are taught** on the title and the pause menu: "Tab:
+      show what you can click · 1–9: pick a choice · Esc: menu".
+- [x] **Loading goes back to the start of the part:** the Save screen already
+      says so ("A save keeps your progress from the start of this part").
+- [x] **After the ending, Continue no longer replays breakup.** When the ending
+      plays to the title, the autosave is marked finished, and the title says
+      "The end".
+- [ ] **Skip lines you've seen** (there's no skip or auto-advance), which
+      matters more because loading replays a part.
+- [ ] Polish: our own icon (it's Godot's), the `.ico`/`.icns`, a credits screen
+      with the freesound attributions, Mac signing.
+- Length: 43 days, 42 nights, the prologue and 7 walked evenings; about
+  45–55k words on one route, roughly **6–9 hours**.
+
+**Placeholder art pass (Oct 14, branch `placeholders`)**, so you can paint
+from it. The art reference page has every room, place, person and object as
+they look now. Done:
+- Every object has its own picture. The rifle was a stub, and the shells,
+  Bible, spectacles, brass button, bell clapper, microphone, collar and
+  bullet were borrowing other shapes. There's a card of batteries ready for
+  Sam.
+- The counter views (above).
+- The town map: the lake, the roads, the track to Sam's cabin, trees, a roof
+  for every place, the shop, the town-line sign, "to Anchorage".
+- The night rooms are a little lighter so the shapes read. The bedroom has a
+  window, a nightstand and boots; the hall has a runner, the bulb and a
+  thermostat.
+- `tools/tour_shots.gd` takes the screenshots again (run it under xvfb with
+  `SHOTS=dir`).
+
+**Next:**
+1. **You play it.** Your notes from playing go here, then get fixed (above).
+2. **The narration rewrite:** less reliable, more cryptic, and fewer tics
+   ("the way you'd…", "as if").
+3. **The art:** 90s pixel art, the checklist in `art_list.md`, and `art.md`.
+4. **Sound,** timed to the lines.
+5. **Godot in the cloud:** a SessionStart hook.
+
+## Next session (older)
 
 1. **Review: anything still missing.** First thing. A full, honest pass over
    the game as it plays now (the prologue to Daniel's arrival, the shop

@@ -73,7 +73,7 @@ const VISITS: Dictionary = {
 	# man in the good coat, for Ezra's Thursday box; then whoever MC told about
 	# him (Olstad first), or June with the pageant's program.
 	16: ["widow", "daniel", "trooper | if=flag:told_olstad_daniel",
-		"sam | if=flag:told_sam_daniel and !flag:told_olstad_daniel",
+		"note | if=flag:told_sam_daniel and !flag:told_olstad_daniel",
 		"june | if=!flag:told_olstad_daniel and !flag:told_sam_daniel"],
 	# December: Olstad and the car; the first candle; him, for the oldest
 	# Bible. Then Ruth, with your glass, and June, for the window.
@@ -93,7 +93,18 @@ const VISITS: Dictionary = {
 	# and the cut Bible; Olstad for the spectacles.
 	26: ["ezra", "daniel", "trooper"],
 	28: ["widow", "ruth", "daniel"],
-	29: ["seller", "nephew | if=flag:gave_picks_back", "widow | if=flag:kept_picks"],
+	29: ["seller", "teague", "nephew | if=flag:gave_picks_back", "widow | if=flag:kept_picks"],
+	# February: Ezra and his hand (brought in by him); Mrs. Hollis, fasting;
+	# the goat at the door. A fasting Friday: the goat, and Ruth's note. The
+	# duel: the goat again, and Olstad with him in the chair.
+	31: ["ezra", "widow", "goat"],
+	32: ["goat", "note"],
+	33: ["goat", "sam | if=doors:sam>=1 and !faithless:sam", "trooper"],
+	35: ["note", "widow", "ezra | if=!flag:gave_up_sam"],
+	37: ["goat", "daniel"],
+	38: ["note"],
+	40: ["trooper", "ezra | if=!flag:gone_ezra", "ruth | if=!faithless:ruth", "widow | if=has:hollis_ring", "sam | if=flag:door_sam_3 and !flag:gave_up_sam or flag:sam_stayed_dark and !flag:gave_up_sam", "nephew | if=flag:gave_picks_back"],
+	42: ["note"],
 }
 # From the bell to the door opening.
 const CUSTOMER_GAP: float = 0.8
@@ -259,6 +270,10 @@ func _ready() -> void:
 	column.add_story(USE_PATH)
 	column.add_story(EXAMINE_PATH)
 	_show_view("counter")
+	# Buttons never keep the keyboard: Space and Enter are for the story, not
+	# for pressing Take again.
+	for button in find_children("*", "BaseButton", true, false):
+		button.focus_mode = Control.FOCUS_NONE
 	column.set_input_enabled(false)
 	await Transition.fade_in(2.0)
 	column.set_input_enabled(true)
@@ -310,6 +325,8 @@ func ring_bell() -> void:
 	_next_customer()
 
 func _next_customer() -> void:
+	# Whoever was at the counter has gone, and his light with him.
+	Presence.leave()
 	_customer_index += 1
 	# Skip anyone whose "| if=" doesn't hold today.
 	while _customer_index < _visits.size() and not _visit_happens(_visits[_customer_index]):
@@ -381,6 +398,13 @@ func _on_line_shown(line: Dictionary) -> void:
 	# misplace=tin_box: somebody put it back in the wrong spot.
 	if line.has("misplace"):
 		_misplace(line["misplace"])
+	# unpacked=lantern,cb_radio: new stock from the back room, onto the counter
+	# to be put out.
+	if line.has("unpacked"):
+		for item_id in line["unpacked"].split(","):
+			GameState.record_unpacked(_stock.get_value(item_id.strip_edges(), "name"), item_id.strip_edges())
+		Hud.show_toast("New stock on the counter. Put it out on the shelves.")
+		_show_view("counter")
 	if line.has("pawned"):
 		var pawned: String = line["pawned"]
 		GameState.record_pawn(_stock.get_value(pawned, "name"), pawned, int(line.get("loan", "0")),
@@ -468,6 +492,12 @@ func _put_down() -> void:
 # A spot on a shelf (or in the window) was clicked: pick up what's there, or
 # put what you're holding there (swapping with what was there).
 func _on_spot_clicked(shelf: String, spot: int) -> void:
+	# New stock on the counter: pick it up to put it out.
+	if shelf == "counter":
+		var waiting: String = GameState.unshelved[spot] if spot < GameState.unshelved.size() else ""
+		if waiting != "":
+			_select(waiting)
+		return
 	var there: String = GameState.shelf(shelf)[spot]
 	if _selected == "":
 		if there != "":
@@ -476,10 +506,19 @@ func _on_spot_clicked(shelf: String, spot: int) -> void:
 	if there == _selected:
 		_put_down()
 		return
-	if not _fits(_selected, shelf) or (there != "" and not _fits(there, GameState.shelf_spot_of(_selected)[0])):
+	# New stock on the counter isn't on a shelf: whatever it displaces goes back on the counter.
+	var from_shelf: String = GameState.shelf_spot_of(_selected)[0]
+	if not _fits(_selected, shelf) or (there != "" and from_shelf != "" and not _fits(there, from_shelf)):
 		_tool_note = _wont_fit(_selected, shelf)
 		_show_details()
 		return
+	if GameState.unshelved.has(_selected):
+		# Off the counter onto a shelf; whatever was in the spot goes back on
+		# the counter in its place.
+		GameState.unshelved.erase(_selected)
+		if there != "":
+			GameState.unshelved.append(there)
+			GameState.take_off_shelves(there)
 	GameState.place_on_shelf(_selected, shelf, spot)
 	# Who comes next can depend on the window: the bell says so as it changes.
 	if _waiting:
@@ -527,6 +566,9 @@ func _fill_shelves() -> void:
 			continue
 		if not _in_shop(item_id) or GameState.sold.has(item_id):
 			GameState.take_off_shelves(item_id)
+			continue
+		# Still on the counter, waiting to be put out.
+		if GameState.unshelved.has(item_id):
 			continue
 		if GameState.shelf_spot_of(item_id)[1] == -1:
 			var spot: int = GameState.empty_spot(kind)

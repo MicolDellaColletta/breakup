@@ -65,6 +65,19 @@ const DAY_STORIES: Dictionary = {
 	28: "res://story/day_twentyeight.txt",
 	29: "res://story/day_twentynine.txt",
 	30: "res://story/day_thirty.txt",
+	31: "res://story/day_thirtyone.txt",
+	32: "res://story/day_thirtytwo.txt",
+	33: "res://story/day_thirtythree.txt",
+	34: "res://story/day_thirtyfour.txt",
+	35: "res://story/day_thirtyfive.txt",
+	36: "res://story/day_thirtysix.txt",
+	37: "res://story/day_thirtyseven.txt",
+	38: "res://story/day_thirtyeight.txt",
+	39: "res://story/day_thirtynine.txt",
+	40: "res://story/day_forty.txt",
+	41: "res://story/day_fortyone.txt",
+	42: "res://story/day_fortytwo.txt",
+	43: "res://story/breakup.txt",
 }
 # Evenings that are walked instead of picked from the town map (key day 10:
 # the first-ice party on the lake). The story starts at "evening" and ends
@@ -73,12 +86,20 @@ const EVENINGS: Dictionary = {
 	10: "res://story/evening_ten.txt",
 	19: "res://story/evening_nineteen.txt",
 	29: "res://story/evening_twentynine.txt",
+	32: "res://story/evening_thirtytwo.txt",
+	37: "res://story/evening_thirtyseven.txt",
+	38: "res://story/evening_thirtyeight.txt",
+	42: "res://story/evening_fortytwo.txt",
 }
 # Where a walked evening starts (the first-ice party on the shore).
 const EVENING_ROOMS: Dictionary = {
 	10: "shore",
 	19: "cabin_road",
 	29: "ruins",
+	32: "gleaner",
+	37: "booth",
+	38: "ice_tripod",
+	42: "shore",
 }
 const MAP_SCENE: String = "res://scenes/map.tscn"
 const VISIT_SCENE: String = "res://scenes/visit.tscn"
@@ -95,7 +116,15 @@ const DAY_SCENES: Dictionary = {
 	25: "res://scenes/visit.tscn",
 	27: "res://scenes/visit.tscn",
 	30: "res://scenes/visit.tscn",
+	34: "res://scenes/visit.tscn",
+	36: "res://scenes/visit.tscn",
+	39: "res://scenes/visit.tscn",
+	41: "res://scenes/visit.tscn",
+	43: "res://scenes/visit.tscn",
 }
+# Breakup: the last key day, the ending (story/breakup.txt).
+const LAST_DAY: int = 43
+
 # After week one, the story days are key days, with days skipped between them.
 # Which calendar day (counted from October 5, the drive) each one is. Days
 # not listed fall on the day after the last (week one: day 3 is October 8).
@@ -124,6 +153,18 @@ const DAY_DATES: Dictionary = {
 	29: 102,
 	30: 110,
 	31: 123,
+	32: 129,
+	33: 137,
+	34: 138,
+	35: 158,
+	36: 166,
+	37: 172,
+	38: 178,
+	39: 180,
+	40: 186,
+	41: 194,
+	42: 199,
+	43: 200,
 }
 # A bridge before a key day covers the days skipped: a title card and a few
 # lines (story/bridges.txt, the section named here), then the day itself.
@@ -149,6 +190,17 @@ const BRIDGES: Dictionary = {
 	29: "bridge_early_january",
 	30: "bridge_late_january",
 	31: "bridge_into_february",
+	32: "bridge_first_february",
+	33: "bridge_mid_february",
+	35: "bridge_into_march",
+	36: "bridge_mid_march",
+	37: "bridge_late_march",
+	38: "bridge_last_march",
+	39: "bridge_into_april",
+	40: "bridge_early_april",
+	41: "bridge_palm",
+	42: "bridge_holy_week",
+	43: "bridge_breakup",
 }
 const BRIDGE_SCENE: String = "res://scenes/bridge.tscn"
 const COUNTER_SCENE: String = "res://scenes/counter.tscn"
@@ -183,6 +235,18 @@ const NIGHT_STORIES: Dictionary = {
 	28: "res://story/night_twentyeight.txt",
 	29: "res://story/night_twentynine.txt",
 	30: "res://story/night_thirty.txt",
+	31: "res://story/night_thirtyone.txt",
+	32: "res://story/night_thirtytwo.txt",
+	33: "res://story/night_thirtythree.txt",
+	34: "res://story/night_thirtyfour.txt",
+	35: "res://story/night_thirtyfive.txt",
+	36: "res://story/night_thirtysix.txt",
+	37: "res://story/night_thirtyseven.txt",
+	38: "res://story/night_thirtyeight.txt",
+	39: "res://story/night_thirtynine.txt",
+	40: "res://story/night_forty.txt",
+	41: "res://story/night_fortyone.txt",
+	42: "res://story/night_fortytwo.txt",
 }
 
 # The last ticket number in the owner's hand (the rifle). New pawns count on
@@ -267,6 +331,9 @@ var acquired: Array[String] = []
 var ledger_lines: Array[String] = []
 # The ticket written for each thing pawned this season, as "item_id=0433".
 var pawn_tags: Array[String] = []
+# New stock brought out from the back room (unpacked= in a story file), on the
+# counter waiting for you to put it out on the shelves.
+var unshelved: Array[String] = []
 
 # How the shop is arranged: an item id per spot, "" for an empty one. The
 # floor shelves (for sale), the back shelf (held), and the front window (three
@@ -276,7 +343,7 @@ var pawn_tags: Array[String] = []
 # (duck_call/marks): scripts/props.gd.
 var known_props: Array[String] = []
 
-const SHELF_SPOTS: Dictionary = {"floor": 16, "back": 12, "window": 3}
+const SHELF_SPOTS: Dictionary = {"floor": 16, "back": 20, "window": 3}
 var shelf_floor: Array[String] = []
 var shelf_back: Array[String] = []
 var shelf_window: Array[String] = []
@@ -324,6 +391,7 @@ func reset() -> void:
 	acquired.clear()
 	ledger_lines.clear()
 	pawn_tags.clear()
+	unshelved.clear()
 	shelf_floor.clear()
 	shelf_back.clear()
 	shelf_window.clear()
@@ -337,7 +405,7 @@ func reset() -> void:
 const SAVED: Array[String] = [
 	"day", "answered_phone", "fed_dog", "invited_to_pub", "locked_back_door", "rules_broken", "rule_tally",
 	"minutes", "voices", "inventory", "cash", "till", "till_by_ledger",
-	"sold", "acquired", "ledger_lines", "flags", "visited", "pawn_tags",
+	"sold", "acquired", "ledger_lines", "flags", "visited", "pawn_tags", "unshelved",
 	"fray", "broke_today", "background_settled", "last_lean",
 	"shelf_floor", "shelf_back", "shelf_window", "known_props", "eye",
 ]
@@ -400,6 +468,9 @@ func drowned(voice: String) -> bool:
 # if one leads outright. "" while nothing leads, or once settled, what it
 # settled on.
 func background() -> String:
+	# Shooting him makes it guilt, whatever it was before (docs/april.md).
+	if flags.has("daniel_shot"):
+		return "guilt"
 	if background_settled != "":
 		return background_settled
 	var best: String = ""
@@ -461,6 +532,79 @@ const EYE_SEEDS: Array[String] = ["walked_out", "walked_out_again", "said_on_air
 	"refused_pie", "tried_to_run", "skated_over", "showed_olstad_ice", "knelt_with_sam"]
 const EYE_SEED_CAP: int = 4
 const EYE_SEED_DAY: int = 18
+
+# --- April: the way out (docs/april.md). Story conditions read these by
+# name: if=car_ready, if=fire_open, if=faith_kept>=4. ---
+
+# A car to leave in: not towed, not given to the Reverend, keys in hand.
+var car_ready: bool:
+	get:
+		return not flags.has("car_towed") and not flags.has("gave_reverend_car") and not flags.has("ruth_has_keys")
+# The town line lets the car through: the plate forgotten in December, or
+# Olstad looking the other way.
+var line_clear: bool:
+	get:
+		return flags.has("car_forgotten") or flags.has("olstad_looks_away")
+# One of the three ways to beat him worked (Palm Sunday).
+var daniel_beaten: bool:
+	get:
+		return flags.has("daniel_taken") or flags.has("daniel_given") or flags.has("daniel_shot")
+# Someone who lets MC go: Olstad looking away, or Ruth giving back the keys.
+var someone_lets_go: bool:
+	get:
+		return flags.has("olstad_looks_away") or flags.has("keys_returned")
+# How many of the six people MC kept faith with.
+var faith_kept: int:
+	get:
+		var kept: int = 0
+		for person in FAITH:
+			if faith_count(person) > 0:
+				kept += 1
+		return kept
+# A romance locked at New Year's and carried to its third door.
+var romance_locked: bool:
+	get:
+		return (flags.has("new_year_ruth") and doors("ruth") >= DOORS_EACH) or (flags.has("new_year_sam") and doors("sam") >= DOORS_EACH)
+# The fire is open: no romance locked, him beaten, four of six kept faith,
+# someone who lets MC go, and Abraham's paraffin from the bear.
+var fire_open: bool:
+	get:
+		return not romance_locked and daniel_beaten and faith_kept >= 4 and someone_lets_go and has_item("paraffin")
+
+# ??? is the loudest voice (ties count): the ice, and into the ice together.
+var unknown_strongest: bool:
+	get:
+		var unknown: int = voices.get("unknown", 0)
+		if unknown <= 0:
+			return false
+		for name in voices:
+			if name != "unknown" and voices[name] > unknown:
+				return false
+		return true
+# Go with him: his offer held (yes with his doors, or the confession with
+# them), MC didn't leave, and he wasn't beaten.
+var daniel_ending: bool:
+	get:
+		if daniel_beaten or flags.has("left_kettle_lake"):
+			return false
+		var offered: bool = flags.has("fork6_yes") or flags.has("fork6_confess")
+		return offered and doors("daniel") >= 2
+
+# Which ending breakup plays (story/breakup.txt reads the same, in the same
+# order): docs/april.md, "KD43".
+func ending() -> String:
+	if flags.has("set_fire"):
+		return "fire"
+	for who in ["ruth", "sam", "cody"]:
+		if flags.has("ran_with_" + who):
+			return "run_" + who
+	if flags.has("ran_alone"):
+		return "run_alone" if daniel_beaten else "run_alone_him"
+	if daniel_ending:
+		return "daniel_ice" if unknown_strongest else "daniel"
+	if unknown_strongest and frayed:
+		return "the_ice"
+	return "season_ends"
 
 # How many kept moments with this person (0 once betrayed).
 func faith_count(person: String) -> int:
@@ -555,7 +699,12 @@ func pass_time(amount: int) -> void:
 	minutes += amount
 	time_changed.emit()
 
-# Moves the clock forward to the next time it reads "23:30". Never backwards.
+# How far past a story's time= the clock can be and still be the same night.
+const SAME_NIGHT: int = 6 * 60
+
+# Moves the clock forward to the next time it reads "23:30". Never backwards:
+# if you've stayed out past that time tonight, the clock holds, instead of
+# jumping to the same time tomorrow.
 func set_clock(clock: String) -> void:
 	var parts: PackedStringArray = clock.split(":")
 	if parts.size() != 2:
@@ -565,6 +714,9 @@ func set_clock(clock: String) -> void:
 	var target: int = day_start + parts[0].to_int() * 60 + parts[1].to_int()
 	while target < minutes:
 		target += MINUTES_PER_DAY
+	# A little under a day ahead is really a little while ago.
+	if target - minutes >= MINUTES_PER_DAY - SAME_NIGHT:
+		return
 	minutes = target
 	time_changed.emit()
 
@@ -649,6 +801,7 @@ func day_scene(which_day: int) -> String:
 
 func record_sale(item_name: String, item_id: String, price: int, buyer: String) -> void:
 	sold.append(item_id)
+	unshelved.erase(item_id)
 	take_off_shelves(item_id)
 	till += price
 	till_by_ledger += price
@@ -659,6 +812,7 @@ func record_sale(item_name: String, item_id: String, price: int, buyer: String) 
 # leaves the shop, and the ledger says so. No money changes hands.
 func record_release(item_name: String, item_id: String, to: String) -> void:
 	sold.append(item_id)
+	unshelved.erase(item_id)
 	take_off_shelves(item_id)
 	var who: String = (" to " + to) if to != "" else ""
 	ledger_lines.append("%s. %s, given back%s. No ticket." % [date_text(), item_name, who])
@@ -680,6 +834,15 @@ func record_pawn(item_name: String, item_id: String, loan: int, tag: String, sel
 	var by: String = (" by " + seller) if seller != "" else ""
 	var money: String = ("$%d loan" % loan) if loan > 0 else "No loan"
 	ledger_lines.append("%s. %s, pawned%s, tag %s. %s" % [date_text(), item_name, by, tag, money])
+
+# New stock out of Abraham's crates: in the shop and the ledger now, and on
+# the counter until you put it on a shelf.
+func record_unpacked(item_name: String, item_id: String) -> void:
+	if acquired.has(item_id):
+		return
+	acquired.append(item_id)
+	unshelved.append(item_id)
+	ledger_lines.append("%s. %s, new stock. Put out for sale." % [date_text(), item_name])
 
 # --- What you know about things ---
 

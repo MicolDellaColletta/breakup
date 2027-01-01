@@ -30,7 +30,7 @@ narration | time=09:00: You turn the sign. OPEN. December. The light comes at te
 narration | sound=bell | time=+60: The bell. Olstad, slower than she was. Eight months gone, under the uniform coat. She lays two things on the glass: a letter, and an envelope with a window in it.
 trooper: Mail's slow up here, so I bring it. This one's yours.
 narration | take=money_order_kettle: A money order. Eleven dollars and twenty-seven cents. Interest, ticket 0527. Anchorage, then Wasilla. This one is postmarked Kettle Lake. Yesterday.
-trooper: Whoever's paying the interest on that tin is in town, Johnny. Posted it from Ida's window at the store. Ida says a man in a good coat.
+trooper: Whoever's paying the interest on that tin is in town, Johnny. Posted it from Edie's window at the store. Edie says a man in a good coat.
 paranoia: He's paying to keep the tin on your shelf. He's paying to keep it here.
 narration: Then she turns the letter round so you can read it. Northern Lights Auto Rental. Anchorage.
 trooper: Dark blue sedan, rented in Anchorage October fourth. Never came back. They've reported it.
@@ -80,23 +80,41 @@ widow | if=flag:place_duck_call: I heard it, you know. Friday night. On the lake
 widow | if=flag:place_jacket: The jacket's back on the hook by the door. The house is warmer. I don't know how that works.
 widow | if=flag:place_bare: The place stayed bare. That's all right. I set it again on Sunday, at home. You never know.
 widow | if=flag:sat_in_place: And you sat in it. Everybody saw. I was so proud of you.
+narration | if=held:thermos: On her way to the door she stops at the shelf. The green Stanley thermos, where you put it out.
+widow | if=held:thermos | learn=thermos/story: That's Ray's. The dent's from the dock, the spring we were married. He took it out on the ice every morning, full. He brought it home every night, empty.
+narration | if=held:thermos: She puts her hand on it. She takes her hand away. She doesn't ask the price.
+widow | if=held:thermos: No. You keep it out. It's warmer here.
 narration | sound=bell: She knocks twice on the frame. The candle stays.
 
 # --- The man in the good coat. He comes in now. ---
 
 === daniel_enters
-narration | sound=bell | time=+120: The bell, once. The good coat. He doesn't stand in the doorway and look, this time. He comes straight to the counter, as if he'd been coming every day.
+narration | sound=bell | time=+120 | red=alone: The bell, once. The good coat. He doesn't stand in the doorway and look, this time. He comes straight to the counter, as if he'd been coming every day.
 daniel: I'd like a Bible. An old one. The oldest you have. One with Leviticus in it.
 paranoia: They all have Leviticus in them.
 narration: The oldest is upstairs, in the dresser under the flannel shirts: a family Bible, calfskin, names on the flyleaf back to 1871. You don't remember finding it. You remember where it is.
+> Go up and get it. -> bible_sell | lean=john
+> "There isn't one." -> bible_refuse | flag=refused_bible | lean=paranoia
+
+=== bible_sell
 narration: You bring it down. He turns the pages with one finger, to the middle of the book, and stops, and reads for a while with his lips moving.
 narration | cash=+5 | write=Bible, family, calfskin. Sold to D. $5: He pays five dollars, faced, square. He doesn't ask the price. He knew it.
+-> bible_bear
+
+=== bible_refuse
+narration: You tell him there isn't one. He doesn't argue. He looks up, at the ceiling, at the exact place above you where the dresser stands.
+daniel: Upstairs. Under the flannel. Eighteen seventy-one on the flyleaf. Keep it, then. I wanted to see if you'd lie to me over a book. Now I know what a book's worth to you.
+-> bible_bear
+
+=== bible_bear
 narration: Then he looks past you, at the bear in the corner, eight feet of it on its hind legs.
 daniel: Did Abraham stuff that himself?
 narration: You don't know. You say you don't know.
 daniel: He did. He sewed it shut twice. People always think once is enough.
-narration | if=flag:sold_ezra_shells: At the door he stops. "Ezra loved the shells. He hasn't opened them. He keeps them on the kitchen table, like a clock."
-narration | sound=bell: The bell, once. He walks up the road to the Gleaner with the Bible under his arm, like a man going to a meeting.
+narration | if=flag:sold_ezra_shells: At the door he stops.
+daniel | if=flag:sold_ezra_shells: Ezra hasn't opened the shells. He keeps them on his kitchen table, like a clock. I sit across from him in the evenings and watch him not open them.
+narration | sound=bell | if=!flag:refused_bible: The bell, once. He walks up the road to the Gleaner with the Bible under his arm, like a man going to a meeting.
+narration | sound=bell | if=flag:refused_bible: The bell, once. He walks up the road to the Gleaner with nothing under his arm, and doesn't look back, because he doesn't need to.
 
 # --- Closing. ---
 
