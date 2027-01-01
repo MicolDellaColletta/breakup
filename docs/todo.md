@@ -15,6 +15,10 @@ Sample" artifact). Four writers by month, then one read-through. Budget across
 the season: about 25 each of "as if" / "the way you'd", about 15 slips,
 frayed lines, and rare retractions. Then the full suite and the routes.
 
+**Fixed after review two:** staying out late no longer pushes the calendar on a
+day (`GameState.set_clock`); Dr. Brekke has a placeholder picture; on day 9,
+the shop's three Sunday spots that led nowhere are gone.
+
 ## Earlier (Oct 14, evening)
 
 **The season is written end to end** (prologue to breakup and May), and

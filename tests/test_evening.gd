@@ -6,10 +6,13 @@ extends "res://tests/test_base.gd"
 func run() -> void:
 	await _not_invited()
 	await _pub_then_lake()
+	await _lake_then_pub()
+	_late_clock()
 
 func _open_map(invited: bool) -> Node:
 	gs.reset()
 	gs.day = 1
+	gs.start_day()
 	gs.invited_to_pub = invited
 	gs.add_cash(150)
 	gs.set_clock("17:00")
@@ -50,3 +53,30 @@ func _pub_then_lake() -> void:
 	check(column._section == "home", "going home ends the evening")
 	await wait(2.3)
 	check(current_scene.name == "Night", "and leads to the night at the shop")
+
+# The pub's scene says 20:00, and after the lake you're there a little later:
+# it's still tonight.
+func _lake_then_pub() -> void:
+	section("The map: closing late, the lake, then the pub")
+	var map: Node = await _open_map(true)
+	gs.set_clock("19:10")
+	var tonight: String = gs.date_text()
+	map.visit("lake")
+	advance(map.get_node("%DialogueColumn"))
+	await process_frame
+	map.visit("pub")
+	check(gs.date_text() == tonight, "the pub after eight is still tonight (%s)" % gs.weekday_text())
+
+func _late_clock() -> void:
+	section("A story's time= when you've stayed out late")
+	gs.reset()
+	gs.day = 1
+	gs.start_day()
+	gs.set_clock("22:10")
+	gs.pass_time(160)
+	var late: int = gs.minutes
+	gs.set_clock("00:40")
+	gs.set_clock("23:30")
+	check(gs.minutes == late, "00:40 and 23:30, at ten to one: the clock holds")
+	gs.set_clock("07:30")
+	check(gs.date_text() == "Oct 7" and gs.clock_text() == "7:30 AM", "07:30 is the next morning, one day on")

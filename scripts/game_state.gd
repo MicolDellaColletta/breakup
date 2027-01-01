@@ -699,7 +699,12 @@ func pass_time(amount: int) -> void:
 	minutes += amount
 	time_changed.emit()
 
-# Moves the clock forward to the next time it reads "23:30". Never backwards.
+# How far past a story's time= the clock can be and still be the same night.
+const SAME_NIGHT: int = 6 * 60
+
+# Moves the clock forward to the next time it reads "23:30". Never backwards:
+# if you've stayed out past that time tonight, the clock holds, instead of
+# jumping to the same time tomorrow.
 func set_clock(clock: String) -> void:
 	var parts: PackedStringArray = clock.split(":")
 	if parts.size() != 2:
@@ -709,6 +714,9 @@ func set_clock(clock: String) -> void:
 	var target: int = day_start + parts[0].to_int() * 60 + parts[1].to_int()
 	while target < minutes:
 		target += MINUTES_PER_DAY
+	# A little under a day ahead is really a little while ago.
+	if target - minutes >= MINUTES_PER_DAY - SAME_NIGHT:
+		return
 	minutes = target
 	time_changed.emit()
 
